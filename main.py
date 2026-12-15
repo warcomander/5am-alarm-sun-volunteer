@@ -29,10 +29,11 @@ def entry_text() -> str:
     The gate is 1 to 140 UTF-8 characters; the line is 97 characters,
     so the file lands at 98 with the newline.
     """
-    assert 1 <= len(LINE) + 1 <= 140
+    text = LINE + "\n"
+    assert 1 <= len(text) <= 140
     assert LINE.endswith(".")
-    assert "\n" not in LINE
-    return LINE + "\n"
+    assert text.count("\n") == 1 and text.strip()
+    return text
 
 
 def main() -> None:
